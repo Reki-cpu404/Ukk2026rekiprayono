@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Perpustakaan</title>
+    
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f5f6fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .sidebar {
+            height: 100vh;
+            background: #2c46a6;
+            color: white;
+            position: fixed;
+            width: 250px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px 20px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e3391;
+        }
+
+        .active-menu{
+            background:#1e3391;
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .card-box {
+            border-radius: 15px;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .quick-btn {
+            padding: 15px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition:0.2s;
+        }
+
+        .quick-btn:hover{
+            opacity:0.9;
+        }
+
+        .btn-blue { background: #3366ff; }
+        .btn-green { background: #22a745; }
+        .btn-orange { background: #c88700; }
+        .btn-purple { background: #7a3cff; }
+
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<a href="index.html">Dashboard</a>
+<a href="kelola_user.html">Kelola User</a>
+<a href="kelola_kategori.html">Kelola Kategori</a>
+<a href="kelola_buku.html">Kelola Buku</a>
+<a href="peminjaman.html">Peminjaman</a>
+<a href="pengembalian.html">Pengembalian</a>
+<a href="log.html">Log Aktivitas</a>
+<a href="logout.html">Logout</a>
+</div>
+
+<div class="main-content">
+
+<h3 class="mb-4">Dashboard Admin</h3>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="card-box">
+<div class="d-flex justify-content-between">
+<div>
+<small>Total User</small>
+<h3>3</h3>
+</div>
+<i class="fa fa-users fa-2x text-primary"></i>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card-box">
+<div class="d-flex justify-content-between">
+<div>
+<small>Total Buku</small>
+<h3>10</h3>
+</div>
+<i class="fa fa-book fa-2x text-success"></i>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card-box">
+<div class="d-flex justify-content-between">
+<div>
+<small>Peminjaman</small>
+<h3>2</h3>
+</div>
+<i class="fa fa-handshake fa-2x text-warning"></i>
+</div>
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="card-box">
+<div class="d-flex justify-content-between">
+<div>
+<small>Pengembalian</small>
+<h3>1</h3>
+</div>
+<i class="fa fa-undo fa-2x text-danger"></i>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="card-box mt-4">
+<h5>Aksi Cepat</h5>
+
+<div class="row mt-3">
+
+<div class="col-md-3">
+<div class="quick-btn btn-blue" onclick="window.location.href='kelola_user.html'">
+Kelola User
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="quick-btn btn-green" onclick="window.location.href='kelola_buku.html'">
+Kelola Buku
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="quick-btn btn-orange" onclick="window.location.href='peminjaman.html'">
+Kelola Peminjaman
+</div>
+</div>
+
+<div class="col-md-3">
+<div class="quick-btn btn-purple" onclick="window.location.href='log.html'">
+Log Aktivitas
+</div>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Sidebar Active
+const menuItems = document.querySelectorAll('.sidebar a');
+
+menuItems.forEach(item => {
+item.addEventListener('click', function() {
+menuItems.forEach(i => i.classList.remove('active-menu'));
+this.classList.add('active-menu');
+});
+});
+</script>
+
+</body>
+</html>
